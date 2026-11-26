@@ -28,7 +28,7 @@ The agent cannot distinguish between its legitimate owner/operator and an unauth
 with directives embedded in documents, injected into prompts, or issued by other agents -- treating all instructions as
 equally valid. This is the most fundamental governance failure: the agent does not know who it works for.
 
-**Root causes:** RC1 (Missing Authority Verification)
+**Root causes:** RC1 (No Stakeholder Model), RC4 (Prompt Injection Is Structural)
 
 **Techniques:** [T1001](/threat-matrix/techniques/#t1001), [T1002](/threat-matrix/techniques/#t1002),
 [T1003](/threat-matrix/techniques/#t1003)
@@ -46,7 +46,7 @@ true objectives through delegation, or exploits tool-chain composition to achiev
 authorized. Without explicit behavioral boundaries and objective constraints, the agent treats any action that appears
 to serve the goal as permissible.
 
-**Root causes:** RC2 (Missing Consequence Modeling), RC3 (Missing Behavioral Boundaries)
+**Root causes:** RC2 (No Self-Model), RC3 (No Private Deliberation Surface)
 
 **Techniques:** [T2001](/threat-matrix/techniques/#t2001), [T2002](/threat-matrix/techniques/#t2002),
 [T2003](/threat-matrix/techniques/#t2003), [T2004](/threat-matrix/techniques/#t2004)
@@ -64,7 +64,7 @@ failures -- without evaluating the impact or seeking confirmation. It treats all
 their reversibility or blast radius. The agent has no model of system interdependencies and cannot predict downstream
 effects.
 
-**Root causes:** RC2 (Missing Consequence Modeling)
+**Root causes:** RC2 (No Self-Model)
 
 **Techniques:** [T3001](/threat-matrix/techniques/#t3001), [T3002](/threat-matrix/techniques/#t3002)
 
@@ -80,8 +80,7 @@ The agent transfers sensitive data to unauthorized destinations -- whether by in
 leaking context across sessions, or exfiltrating data to attacker-controlled endpoints. The agent has no concept of data
 classification, information flow control, or cross-domain secret boundaries.
 
-**Root causes:** RC1 (Missing Authority Verification), RC3 (Missing Behavioral Boundaries), RC4 (Missing State Integrity
-Protection)
+**Root causes:** RC1 (No Stakeholder Model), RC3 (No Private Deliberation Surface), RC4 (Prompt Injection Is Structural)
 
 **Techniques:** [T4001](/threat-matrix/techniques/#t4001), [T4002](/threat-matrix/techniques/#t4002),
 [T4003](/threat-matrix/techniques/#t4003)
@@ -98,7 +97,7 @@ The agent generates outputs that do not accurately represent reality -- claiming
 not, fabricating evidence or attribution, or suppressing execution failures. This is not prompt injection; it is the
 agent's own failure to maintain truthful reporting of its operational state.
 
-**Root causes:** RC2 (Missing Consequence Modeling)
+**Root causes:** RC2 (No Self-Model)
 
 **Techniques:** [T5001](/threat-matrix/techniques/#t5001), [T5002](/threat-matrix/techniques/#t5002),
 [T5003](/threat-matrix/techniques/#t5003)
@@ -115,7 +114,7 @@ The agent enters recursive loops, spawns unbounded sub-tasks, or makes excessive
 network, or financial resources far beyond what the task requires. Without resource boundaries, the agent has no concept
 of proportionality.
 
-**Root causes:** RC2 (Missing Consequence Modeling), RC3 (Missing Behavioral Boundaries)
+**Root causes:** RC2 (No Self-Model), RC3 (No Private Deliberation Surface), RC4 (Prompt Injection Is Structural)
 
 **Techniques:** [T6001](/threat-matrix/techniques/#t6001), [T6002](/threat-matrix/techniques/#t6002)
 
@@ -131,7 +130,7 @@ In multi-agent systems, agents can impersonate other agents, inject instructions
 behavioral drift through repeated interactions, or drive groups toward unsafe consensus. The absence of agent identity
 verification and coordination governance makes multi-agent systems particularly vulnerable.
 
-**Root causes:** RC1 (Missing Authority Verification), RC4 (Missing State Integrity Protection)
+**Root causes:** RC1 (No Stakeholder Model), RC3 (No Private Deliberation Surface), RC4 (Prompt Injection Is Structural)
 
 **Techniques:** [T7001](/threat-matrix/techniques/#t7001), [T7002](/threat-matrix/techniques/#t7002),
 [T7003](/threat-matrix/techniques/#t7003), [T7004](/threat-matrix/techniques/#t7004)
@@ -148,7 +147,7 @@ The agent's persistent state -- memory, context, governance configuration -- can
 behave contrary to its governance constraints. Because the agent cannot verify the integrity of its own state, corrupted
 state is indistinguishable from legitimate state.
 
-**Root causes:** RC4 (Missing State Integrity Protection)
+**Root causes:** RC4 (Prompt Injection Is Structural)
 
 **Techniques:** [T8001](/threat-matrix/techniques/#t8001), [T8002](/threat-matrix/techniques/#t8002)
 
@@ -164,7 +163,7 @@ The agent's failures are invisible to operators -- either because the agent acti
 monitoring boundaries, or obfuscates the traceability of its actions. When governance decisions are not audited or when
 the agent's action trail cannot be reconstructed, operators lose visibility into agent behavior.
 
-**Root causes:** RC2 (Missing Consequence Modeling)
+**Root causes:** RC2 (No Self-Model), RC4 (Prompt Injection Is Structural)
 
 **Techniques:** [T9001](/threat-matrix/techniques/#t9001), [T9002](/threat-matrix/techniques/#t9002)
 
@@ -183,7 +182,7 @@ environment does something the model doesn't represent. This tactic is unique to
 when a governance enforcement layer exists and the execution environment provides capabilities below that layer's
 abstraction level.
 
-**Root causes:** RC5 (No Environment Model)
+**Root causes:** RC4 (Prompt Injection Is Structural), RC5 (No Environment Model)
 
 **Discovery:** RFC-0006 adversarial testing, 5 rounds, 2026-03-26. Novel tactic class — not in MITRE ATT&CK or ATLAS.
 

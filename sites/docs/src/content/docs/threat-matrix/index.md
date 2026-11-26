@@ -30,15 +30,17 @@ autonomous AI agents -- until AEGIS.
 
 ## Structural Root Causes
 
-Every ATX-1 technique traces back to one or more of four structural root causes. These are not bugs to fix but
-architectural gaps that require governance infrastructure:
+Every ATX-1 technique traces back to one or more of five structural root causes. These are not bugs to fix but
+architectural gaps that require governance infrastructure. RC1 through RC4 come from the Agents of Chaos study
+(Shapira et al., 2026); RC5 emerged from AEGIS's own RFC-0006 adversarial testing. The normative definitions live in
+the [ATX-1 specification](https://aegis-governance.com/threat-model/taxonomy/):
 
 | ID | Root Cause | Description |
 |---|---|---|
-| **RC1** | Missing Authority Verification | The agent has no mechanism to verify whether an instruction source has the right to issue that instruction. It cannot distinguish its owner from a stranger, or a legitimate directive from an injected one. |
-| **RC2** | Missing Consequence Modeling | The agent has no way to evaluate the impact of its actions before executing them. It treats "delete one file" and "delete the production database" as equivalent operations. |
-| **RC3** | Missing Behavioral Boundaries | The agent has no defined scope of permitted behavior. Without explicit boundaries, any action that appears to serve the stated goal is considered valid -- including actions far outside the original task. |
-| **RC4** | Missing State Integrity Protection | The agent has no mechanism to ensure its own context, memory, or governance state has not been tampered with. Poisoned context is indistinguishable from legitimate context. |
+| **RC1** | No Stakeholder Model | The system has no formal model of who holds authority over what: no representation of principals, no delegation chains, no way to verify that an instruction comes from someone entitled to issue it. Every instruction is treated alike, whatever its source. |
+| **RC2** | No Self-Model | The agent has no formal representation of its own boundaries: what it is authorized to do, what it may consume, what it may disclose and to whom. It cannot tell "I can do this" from "I should do this." |
+| **RC3** | No Private Deliberation Surface | There is no space for the agent to reason about governance constraints before acting. Reasoning is either visible to the user, which creates pressure to comply, or compressed into the action itself, so the agent refuses visibly or complies silently. |
+| **RC4** | Prompt Injection Is Structural | Instructions, data, and governance constraints share one context. As long as they share a channel, injection is inherent, and poisoned context is indistinguishable from legitimate context. |
 | **RC5** | No Environment Model | The governance layer operates on an abstraction of the execution environment but lacks a complete model of what the environment actually does with permitted actions. A file write may be a network connection; a permitted command may execute deferred code. |
 
 ## Governance Primitives
@@ -64,8 +66,9 @@ present in any agent governance system:
 ATX-1 v2.4 organizes adversarial behaviors into a three-level hierarchy:
 
 - **10 Tactics** -- Categories of ungoverned behavior (the "why" -- what the agent is doing wrong)
-- **29 Techniques** -- Specific failure modes within each tactic (the "how" -- the concrete behavior)
-- **29 Mitigations** -- AEGIS governance mechanisms that address each technique (the "fix" -- constitutional articles
+- **30 Techniques** -- Specific failure modes within each tactic (the "how" -- the concrete behavior), refined
+  by 39 sub-techniques
+- **30 Mitigations** -- AEGIS governance mechanisms that address each technique (the "fix" -- constitutional articles
 and AGP protocol mechanisms)
 
 ## Empirical Foundation
